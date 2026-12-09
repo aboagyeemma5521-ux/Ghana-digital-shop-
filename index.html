@@ -411,8 +411,7 @@ async function dataOrder(event) {
   const network = document.getElementById("chosenNetwork").value;
   const bundle = document.getElementById("chosenBundle").value;
   const phone = document.getElementById("customerPhone").value.trim();
-  const email = document.getElementById("customerEmail").value.trim();
-
+  
   if (!bundle || !phone) {
     alert("Please select a bundle and enter your phone number.");
     return;
@@ -462,8 +461,7 @@ if (!email) {
       body: {
   orderId: data.id,
   amount: amount,
-  phone: phone,
-  email: email
+  phone: phone
      }
     }
   );
@@ -534,7 +532,6 @@ async function pinOrder(event, exam) {
 
   const prefix = exam === "WASSCE" ? "w" : "b";
   const phone = document.getElementById(prefix + "phone").value.trim();
-  const email = document.getElementById(prefix + "email").value.trim();
   const qty = Number(document.getElementById(prefix + "qty").value);
 
   if (!phone || !email || !Number.isInteger(qty) || qty < 1) {
@@ -583,8 +580,7 @@ async function pinOrder(event, exam) {
       body: {
   orderId: data.id,
   amount: total,
-  phone: phone,
-  email: email
+  phone: phone
 }
     }
   );
