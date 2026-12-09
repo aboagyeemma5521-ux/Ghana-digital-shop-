@@ -463,7 +463,8 @@ if (!paymentTest?.success || !paymentTest?.authorization_url) {
   throw new Error("Could not create Paystack checkout.");
 }
 
-window.location.href = paymentTest.authorization_url;
+window.location.assign(paymentTest.authorization_url);
+return;
     alert(
       "BERMART ORDER SUCCESSFUL!\n\n" +
       "Order ID: " + data.id +
@@ -582,7 +583,8 @@ if (!paymentTest?.success || !paymentTest?.authorization_url) {
   throw new Error("Could not create Paystack checkout.");
 }
 
-window.location.href = paymentTest.authorization_url;
+window.location.assign(paymentTest.authorization_url);
+return;
     alert(
       "BERMART ORDER SUCCESSFUL!\n\n" +
       "Order ID: " + data.id +
