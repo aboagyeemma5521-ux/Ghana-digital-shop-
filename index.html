@@ -224,9 +224,6 @@ footer{text-align:center;padding:25px;color:#64748b}
 <label for="customerPhone">Phone number receiving data</label>
 <input id="customerPhone" type="tel" placeholder="e.g. 0241234567" required>
 
-<label for="customerEmail">Email address</label>
-<input id="customerEmail" type="email" placeholder="Enter your email address" required>
-
 <button type="submit">Continue with Order</button>
 <p class="small">Your order will be sent to our business WhatsApp for confirmation. Online payment and automatic delivery are not connected yet.</p>
 
@@ -247,8 +244,6 @@ footer{text-align:center;padding:25px;color:#64748b}
 <label for="wphone">Your phone number</label>
 
 <input id="wphone" type="tel" placeholder="e.g. 0241234567" required>
-<label for="wemail">Your email address</label>
-<input id="wemail" type="email" placeholder="Enter your email" required>
 <label for="wqty">Quantity</label>
 
 <select id="wqty"><option>1</option><option>2</option><option>3</option><option>5</option></select>
@@ -274,8 +269,6 @@ footer{text-align:center;padding:25px;color:#64748b}
 <label for="bphone">Your phone number</label>
 
 <input id="bphone" type="tel" placeholder="e.g. 0241234567" required>
-<label for="bemail">Your email address</label>
-<input id="bemail" type="email" placeholder="Enter your email" required>
 <label for="bqty">Quantity</label>
 
 <select id="bqty"><option>1</option><option>2</option><option>3</option><option>5</option></select>
@@ -416,10 +409,6 @@ async function dataOrder(event) {
     alert("Please select a bundle and enter your phone number.");
     return;
   }
-if (!email) {
-  alert("Please enter your email address.");
-  return;
-}
   const button = event.submitter;
   if (button) button.disabled = true;
 
@@ -534,7 +523,7 @@ async function pinOrder(event, exam) {
   const phone = document.getElementById(prefix + "phone").value.trim();
   const qty = Number(document.getElementById(prefix + "qty").value);
 
-  if (!phone || !email || !Number.isInteger(qty) || qty < 1) {
+  if (!phone || !Number.isInteger(qty) || qty < 1) {
     alert("Please enter a valid phone number and quantity.");
     return;
   }
